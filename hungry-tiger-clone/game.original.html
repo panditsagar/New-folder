@@ -1,0 +1,382 @@
+﻿<!DOCTYPE html><!-- This site was created in Webflow. https://webflow.com --><!-- Last Published: Thu Sep 18 2025 19:48:59 GMT+0000 (Coordinated Universal Time) --><html data-wf-domain="www.eathungrytiger.com" data-wf-page="684da1a8ab39a0435153c97f" data-wf-site="683fa5578c4365b4bb69fade" lang="en"><head><meta charset="utf-8"/><link href="https://cdn.prod.website-files.com" rel="preconnect" crossorigin="anonymous"/><title>Game — Hungry Tiger</title><meta content="Play our spicy mini-game. Catch 100 sauces and win." name="description"/><meta content="Game — Hungry Tiger" property="og:title"/><meta content="Play our spicy mini-game. Catch 100 sauces and win." property="og:description"/><meta content="Game — Hungry Tiger" property="twitter:title"/><meta content="Play our spicy mini-game. Catch 100 sauces and win." property="twitter:description"/><meta property="og:type" content="website"/><meta content="summary_large_image" name="twitter:card"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="Webflow" name="generator"/><link href="https://cdn.prod.website-files.com/683fa5578c4365b4bb69fade/css/hungry-tiger.webflow.shared.bb04e25ad.min.css" rel="stylesheet" type="text/css"/><script type="text/javascript">!function(o,c){var n=c.documentElement,t=" w-mod-";n.className+=t+"js",("ontouchstart"in o||o.DocumentTouch&&c instanceof DocumentTouch)&&(n.className+=t+"touch")}(window,document);</script><link href="https://cdn.prod.website-files.com/683fa5578c4365b4bb69fade/6844dae995b11552c1030fca_32x32.png" rel="shortcut icon" type="image/x-icon"/><link href="https://cdn.prod.website-files.com/683fa5578c4365b4bb69fade/6844daebc42ade07a2f92aa7_256x256.png" rel="apple-touch-icon"/><link href="https://eathungrytiger.com/game" rel="canonical"/><style>
+::-webkit-scrollbar-button {transition: 0ms !important;width: 0px;height: 0px;}
+::-webkit-scrollbar-track {background: transparent;}
+::-webkit-scrollbar-thumb {-webkit-border-radius: 0px;border-radius: 0px;background: transparent;opacity:0;}
+::-webkit-resizer {width: 0px;height: 0px;}
+::-webkit-scrollbar {width: 0px;}
+.cont-link .ex-text{pointer-events:none}
+  ::selection {
+  background: #E0005C;
+  color: inherit;
+}
+
+.w-checkbox-input.w--redirected-checked {
+  background-image: none !important;
+  background-color: transparent !important;
+}
+  
+body.mac .txt_header {
+  padding-top: 0.25rem;
+}
+
+body.windows .txt_header {
+  padding-top: 0rem;
+}
+
+body.mac .buynow_mobile {
+  padding-top: 2px;
+}
+
+body.windows .buynow_mobile {
+  padding-bottom: 2px;
+}
+
+</style>
+
+
+<!-- Finsweet Attributes -->
+<script async type="module"
+src="https://cdn.jsdelivr.net/npm/@finsweet/attributes@2/attributes.js"
+fs-copyclip
+></script><style>
+#score {
+  display: inline-block;
+  width: 100em;
+  padding: 10px 12px;
+  text-transform: uppercase;
+  background-color: #402011;
+  text-align: center;
+  font-weight: bold;
+  color: #F7AC32;
+  border-radius: 100em;
+  padding-left: 16px;
+  padding-right: 16px;
+  width: auto;
+  font-size: 15px;
+}
+
+.arrow-left .arrow-right canvas {
+	-webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  touch-action: none;
+}
+</style><script src="https://js.stripe.com/v3/" type="text/javascript" data-wf-ecomm-key="pk_live_51RWScUKKBYfwpHY1kry2G9BqgpDUrzPuF77MNxIHQMJA1St1RkWEDibRYXBP2Xj55790FMDMk1Yc4GgqIhJYJfHN00t6y4oi8Z" data-wf-ecomm-acct-id="acct_1RWScUKKBYfwpHY1"></script><script type="text/javascript">window.__WEBFLOW_CURRENCY_SETTINGS = {"currencyCode":"USD","symbol":"$","decimal":".","fractionDigits":2,"group":" ","template":"{{wf {\"path\":\"symbol\",\"type\":\"PlainText\"} }} {{wf {\"path\":\"amount\",\"type\":\"CommercePrice\"} }} {{wf {\"path\":\"currencyCode\",\"type\":\"PlainText\"} }}","hideDecimalForWholeNumbers":false};</script></head><body class="body_game"><section class="game"><div class="game_embed w-embed w-script"><!-- 404 Tiger & Sauce Mini-Game – Mobile Touch Fix + Sound + BG Music -->
+
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  #game404 {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f7ac32;
+  }
+  canvas {
+    background: #111;
+    border: 2px solid #D99923;
+    border-radius: 12px;
+    image-rendering: pixelated;
+  }
+  #score {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font: 15px/1.2 sans-serif;
+    color: #F7AC32;
+    z-index: 10;
+  }
+  #message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font: 16px/1.3 sans-serif;
+    color: #fff;
+    text-align: center;
+    display: none;
+    z-index: 20;
+  }
+  #message a {
+    color: #402011;
+    text-decoration: none;
+    background: #F7AC32;
+    padding: 8px 16px;
+    border-radius: 100em;
+    display: inline-block;
+    margin-bottom: 10px;
+    font-weight: bold;
+  }
+  .arrow {
+    position: absolute;
+    background: #000;
+    color: #fff;
+    border-radius: 100%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    opacity: 0.7;
+    z-index: 30;
+    user-select: none;
+    touch-action: manipulation;
+  }
+  #arrow-left  { bottom: 20px; left: 20px; }
+  #arrow-right { bottom: 20px; left: 80px; }
+  #arrow-up    { bottom: 80px; left: 50px; }
+  #arrow-down  { bottom: -10px; left: 50px; }
+</style>
+
+<div id="game404">
+  <canvas id="gameCanvas" width="480" height="320"></canvas>
+  <div id="score">Score: 0</div>
+  <div id="message"></div>
+</div>
+
+<audio id="bite-sound" preload="auto">
+  <source src="https://www.dropbox.com/scl/fi/d98qzlr80znmw8hnory9j/game-bonus-2-294436.mp3?rlkey=jro37vhkjyxz1xs38yiaf672l&raw=1" type="audio/mpeg">
+</audio>
+
+<audio id="bg-music" preload="auto" loop>
+  <source src="https://www.dropbox.com/scl/fi/ekx298cf31gifqv03h6nj/02.-Baba-Is-You.mp3?rlkey=13adbf2zeruubddc4onzi3fve&raw=1" type="audio/mpeg">
+</audio>
+
+<script>
+const tigerWidth = 46, tigerHeight = 34, sauceSize = 20;
+const moveSpeed = 3, fallSpeed = 1, spawnRate = 50, winScore = 50;
+
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+
+const tigerImg = new Image();
+const sauceImg = new Image();
+tigerImg.src = 'https://cdn.prod.website-files.com/683fa5578c4365b4bb69fade/684da2e09b96d431d2f85aca_tiger-head.svg';
+sauceImg.src = 'https://cdn.prod.website-files.com/683fa5578c4365b4bb69fade/684da2e00818e91f89b01216_jar-icon.png';
+
+let loaded = 0;
+[tigerImg, sauceImg].forEach(i => i.onload = () => {
+  if (++loaded === 2) startGame();
+});
+
+let tiger = { x: canvas.width / 2 - tigerWidth / 2, y: canvas.height - tigerHeight - 10 };
+let sauces = [], keys = {}, score = 0, spawnT = 0, loopId;
+let swipeDir = null, touchSX, touchSY;
+let musicStarted = false;
+
+const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+const collide = (a, b) => a.x < b.x + sauceSize && a.x + tigerWidth > b.x && a.y < b.y + sauceSize && a.y + tigerHeight > b.y;
+
+function spawnSauce() {
+  sauces.push({ x: Math.random() * (canvas.width - sauceSize), y: -sauceSize });
+}
+function drawTiger() {
+  ctx.drawImage(tigerImg, tiger.x, tiger.y, tigerWidth, tigerHeight);
+}
+function drawSauces() {
+  sauces.forEach(s => ctx.drawImage(sauceImg, s.x, s.y, sauceSize, sauceSize));
+}
+function moveTiger() {
+  if (keys.ArrowLeft || swipeDir === 'left') tiger.x -= moveSpeed;
+  if (keys.ArrowRight || swipeDir === 'right') tiger.x += moveSpeed;
+  if (keys.ArrowUp || swipeDir === 'up') tiger.y -= moveSpeed;
+  if (keys.ArrowDown || swipeDir === 'down') tiger.y += moveSpeed;
+  tiger.x = clamp(tiger.x, 0, canvas.width - tigerWidth);
+  tiger.y = clamp(tiger.y, 0, canvas.height - tigerHeight);
+}
+function updateSauces() {
+  for (let i = sauces.length - 1; i >= 0; i--) {
+    sauces[i].y += fallSpeed;
+    if (sauces[i].y > canvas.height) sauces.splice(i, 1);
+  }
+}
+function collisions() {
+  for (let i = sauces.length - 1; i >= 0; i--) {
+    if (collide(tiger, sauces[i])) {
+      sauces.splice(i, 1);
+      score++;
+      document.getElementById('score').textContent = `Score: ${score}`;
+
+      const biteSound = document.getElementById('bite-sound');
+      if (biteSound) {
+        biteSound.currentTime = 0;
+        biteSound.volume = 0.1;
+        biteSound.play().catch(e => {});
+      }
+
+      if (score >= winScore) return endGame();
+    }
+  }
+}
+function loop() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  drawTiger();
+  drawSauces();
+  moveTiger();
+  updateSauces();
+  collisions();
+  if (++spawnT > spawnRate) {
+    spawnSauce();
+    spawnT = 0;
+  }
+  loopId = requestAnimationFrame(loop);
+}
+function tryPlayMusic() {
+  if (musicStarted) return;
+  const bgMusic = document.getElementById('bg-music');
+  if (bgMusic) {
+    bgMusic.volume = 0.3;
+    bgMusic.play().catch(e => {});
+    musicStarted = true;
+  }
+}
+function bindInputs() {
+  window.addEventListener('keydown', e => {
+    keys[e.key] = true;
+    tryPlayMusic();
+  });
+  window.addEventListener('keyup', e => keys[e.key] = false);
+
+  window.addEventListener('touchstart', e => {
+    const t = e.touches[0];
+    touchSX = t.clientX;
+    touchSY = t.clientY;
+    tryPlayMusic();
+  }, { passive: true });
+
+  window.addEventListener('touchmove', e => {
+    const t = e.touches[0];
+    const dx = t.clientX - touchSX;
+    const dy = t.clientY - touchSY;
+    swipeDir = Math.abs(dx) > Math.abs(dy)
+      ? dx > 15 ? 'right' : dx < -15 ? 'left' : null
+      : dy > 15 ? 'down' : dy < -15 ? 'up' : null;
+  }, { passive: true });
+
+  window.addEventListener('touchend', () => swipeDir = null);
+
+const map = {
+  'arrow-left': 'ArrowLeft',
+  'arrow-right': 'ArrowRight',
+  'arrow-up': 'ArrowUp',
+  'arrow-down': 'ArrowDown'
+};
+
+Object.entries(map).forEach(([id, key]) => {
+  const el = document.getElementById(id);
+  if (!el) return;
+
+  // 👆 Touch
+  el.addEventListener('touchstart', e => {
+    e.preventDefault();
+    keys[key] = true;
+    tryPlayMusic();
+  }, { passive: false });
+  el.addEventListener('touchend', () => keys[key] = false);
+  el.addEventListener('touchcancel', () => keys[key] = false);
+
+  // 🖱 Mouse (for desktop fallback)
+  el.addEventListener('mousedown', () => {
+    keys[key] = true;
+    tryPlayMusic();
+  });
+  el.addEventListener('mouseup', () => keys[key] = false);
+  el.addEventListener('mouseleave', () => keys[key] = false);
+});
+
+}
+window.addEventListener('contextmenu', e => e.preventDefault());
+
+function startGame() {
+  bindInputs();
+  loop();
+}
+
+function endGame() {
+  cancelAnimationFrame(loopId);
+  const message = document.getElementById('message');
+  message.innerHTML = `
+    <a href="https://hungry-tiger.webflow.io/">Return Home</a>
+    <div>Rawr! You caught ${winScore} sauces!</div>
+  `;
+  message.style.display = 'block';
+}
+</script></div><div class="abs_txts"><div class="txt_left"><h1 class="h1 h_game">Instinct</h1></div><div class="txt_right"><h1 class="h1 h_game">Kicks</h1></div></div><div class="abs_navigation"><div class="top_arrow"><div class="arrow-left"><img src="https://cdn.prod.website-files.com/683fa5578c4365b4bb69fade/684daad57579219ac475e64f_top-arrow.png" loading="lazy" alt="Arrow top, icon, orange, png"/></div></div><div class="flex_navigation"><div id="arrow-left" class="arrow-left"><img src="https://cdn.prod.website-files.com/683fa5578c4365b4bb69fade/684da7c6a8d9aab7e884b678_left-arrow.png" loading="lazy" alt="Arrow left Icon, orange, png" class="icon_arrow"/></div><div class="arrow-right bottom_arrow"><img src="https://cdn.prod.website-files.com/683fa5578c4365b4bb69fade/684daad5e99d2a34dffd2c04_bottom-arrow.png" loading="lazy" alt="Arrow bottom Icon, orange, png"/></div><div id="arrow-right" class="arrow-right"><img src="https://cdn.prod.website-files.com/683fa5578c4365b4bb69fade/684da7c6097b260596c8feec_right-arrow.png" loading="lazy" alt="Arrow right Icon, orange, png" class="icon_arrow"/></div></div><div class="txt_navigation desktop_txt"><div class="base_txt dark_paragraph">Use the arrow keys to control the tiger</div></div><div class="txt_navigation mobile_txt"><div class="base_txt dark_paragraph">To play, control the tiger with arrows</div></div></div><div class="back_home"><a href="/" class="back_link w-inline-block"><div>back to home</div></a></div></section><script src="https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=683fa5578c4365b4bb69fade" type="text/javascript" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script><script src="https://cdn.prod.website-files.com/683fa5578c4365b4bb69fade/js/webflow.c7fa5073.d77426efbb9c4d7b.js" type="text/javascript"></script><script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@0.2.28/bundled/lenis.js"></script>
+
+<script>
+const lenis = new Lenis({
+  duration: 1.2,
+  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // https://www.desmos.com/calculator/brs54l4xou
+  direction: 'vertical', // vertical, horizontal
+  gestureDirection: 'vertical', // vertical, horizontal, both
+  smooth: true,
+  mouseMultiplier: 1,
+  smoothTouch: false,
+  touchMultiplier: 2,
+  infinite: false,
+})
+
+//get scroll value
+lenis.on('scroll', ({ scroll, limit, velocity, direction, progress }) => {
+})
+
+function raf(time) {
+  lenis.raf(time)
+  requestAnimationFrame(raf)
+}
+
+requestAnimationFrame(raf)
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const isMac = navigator.platform.toUpperCase().indexOf('MAC') >= 0;
+    document.body.classList.add(isMac ? 'mac' : 'windows');
+  });
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const customButtons = document.querySelectorAll('[data-product-id]');
+
+    customButtons.forEach(button => {
+      button.addEventListener('click', function () {
+        const productId = button.getAttribute('data-product-id');
+
+        if (!productId) return;
+
+        const form = document.querySelector(`form[data-commerce-product-id="${productId}"]`);
+
+        if (!form) {
+          console.error("No matching form found for product ID:", productId);
+          return;
+        }
+
+        const submitBtn = form.querySelector('input[type="submit"]');
+        if (submitBtn) {
+          submitBtn.click();
+        }
+      });
+    });
+  });
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const yearElements = document.querySelectorAll('.span_year');
+    const currentYear = new Date().getFullYear();
+
+    yearElements.forEach(el => {
+      el.textContent = currentYear;
+    });
+  });
+</script></body></html>
